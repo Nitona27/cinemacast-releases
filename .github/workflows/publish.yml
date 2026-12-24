@@ -1,0 +1,36 @@
+# staging ブランチにファイル（大きいものは 45MB ごとに分割）を置くと、
+# つなぎ直して GitHub のリリースを作り、staging ブランチを消す。
+name: publish
+on:
+  push:
+    branches: [staging]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+      - name: Reassemble and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          cd release
+          for f in *.part000; do
+            [ -e "$f" ] || continue
+            base="${f%.part000}"
+            cat "$base".part* > "$base"
+            rm "$base".part*
+          done
+          ver=$(python3 -c "import json;print(json.load(open('latest.json'))['app'])")
+          notes=$(cat notes.md)
+          rm notes.md
+          sha256sum * > SHA256SUMS.txt
+          gh release delete "v$ver" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "v$ver" --repo "$GITHUB_REPOSITORY" --target main --title "CinemaCast $ver" --notes "$notes" *
+      - name: Remove staging branch
+        if: always()
+        run: git push origin --delete staging || true
