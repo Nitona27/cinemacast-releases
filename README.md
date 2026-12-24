@@ -1,2 +1,20 @@
-# cinemacast-releases
-CinemaCast（Minecraftの映画館に画面を映すアプリ）の配布・自動更新用
+# CinemaCast
+
+PC の画面や動画を、Minecraft（Java版 26.3 の Paper サーバー）の「映画館のスクリーン」に映すアプリです。
+
+## ダウンロード
+
+**[最新版のページ](https://github.com/Nitona27/cinemacast-releases/releases/latest)** から、使う人に合わせてダウンロードしてください。
+
+| ファイル | 誰が使う？ |
+|---|---|
+| `CinemaCast-Setup-○○.exe` | 配信する人（Windows）。インストールして起動すると、セットアップ案内が始まります |
+| `CinemaCast-listener-MOD.zip` | 見に来る人（リスナー）。中の「導入手順.html」に画像付きの入れ方があります |
+| `CinemaCast-○○.jar` | サーバーのプラグイン（アプリの中にも入っています） |
+
+## 更新
+
+アプリは起動時に新しい版を調べて、あれば「アップデート」ボタンで自動で更新できます。
+サーバーのプラグインも、アプリから更新できます（2.2.1 以降）。
+
+インストール時に「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」で進めてください。
